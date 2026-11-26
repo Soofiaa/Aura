@@ -33,8 +33,8 @@ void main() {
   }
 
   test('proximo periodo, en curso, atrasado y discreto', () {
-    expect(texto(inputs, '2026-10-20'), startsWith('Próximo período | En 9 días · '));
-    expect(texto(inputs, '2026-10-28'), startsWith('Próximo período | Mañana · '));
+    expect(texto(inputs, '2026-10-20'), startsWith('Próximo período | En 7 días · '));
+    expect(texto(inputs, '2026-10-28'), startsWith('Próximo período | Hoy · '));
     expect(texto(inputs, '2026-11-05'), 'Período atrasado | 5 días de atraso');
     expect(texto(inputs, '2026-10-20', discreet: true), 'Aura | Toca para abrir');
 
@@ -75,8 +75,22 @@ void main() {
     final dias = json['days'] as Map;
     expect(dias.length, homeWidgetDays);
     expect(dias.keys.first, '2026-10-20');
-    expect(dias['2026-10-28'][1], startsWith('Mañana'));
+    expect(dias['2026-10-28'][1], startsWith('Hoy'));
     expect(json['fallback'], ['Aura', 'Toca para abrir']);
+  });
+
+  test('cuenta hasta earliest, no hasta expected', () {
+    // Ciclos de 28 dias: expected=2026-10-29, earliest=2026-10-27.
+    // Hoy=2026-10-26: earliest es hoy+1 => "Mañana"
+    final hoy = texto(inputs, '2026-10-26');
+    expect(hoy, startsWith('Próximo período | Mañana · '));
+
+    final json = jsonDecode(homeWidgetPayload(inputs, '2026-10-26', discreet: false))
+        as Map;
+    final dias = json['days'] as Map;
+    expect(dias['2026-10-26'][1], startsWith('Mañana'));
+    // 27 oct es earliest
+    expect(dias['2026-10-27'][1], startsWith('Hoy'));
   });
 
   test('sync: envia al tener datos y ajustes, y con cada cambio', () async {

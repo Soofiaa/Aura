@@ -73,7 +73,7 @@ const int homeWidgetDays = 60;
               '${p.daysLate} ${p.daysLate == 1 ? 'day' : 'days'} late'),
         );
       }
-      final faltan = DayKey.diffInDays(today, p.nextPeriodExpectedDate);
+      final faltan = DayKey.diffInDays(today, p.nextPeriodEarliestDate);
       final cuando = faltan <= 0
           ? tr('Hoy', 'Today')
           : faltan == 1

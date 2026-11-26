@@ -22,6 +22,11 @@ abstract class NotificationScheduler {
   /// la app.
   Future<bool> requestPermission();
 
+  /// Pide al sistema el permiso de alarmas exactas. Se invoca cuando la
+  /// usuaria activa el recordatorio de anticonceptivo/pastilla. No
+  /// bloquea la activacion si lo rechaza: devuelve false.
+  Future<bool> requestExactAlarmsPermission();
+
   /// Programa exactamente lo que hay en [plan] y cancela cualquier aviso
   /// propio que haya quedado agendado de antes y ya no corresponda
   /// (toggle apagado, prediccion que dejo de justificarlo, etc).
@@ -159,6 +164,29 @@ class FlutterLocalNotificationsScheduler implements NotificationScheduler {
   @override
   Future<bool> requestPermission() async =>
       await _android?.requestNotificationsPermission() ?? false;
+
+  @override
+  Future<bool> requestExactAlarmsPermission() async =>
+      await _android?.requestExactAlarmsPermission() ?? false;
+
+  /// Elige el modo de programacion de una alarma segun el tipo de aviso y
+  /// si el sistema permite alarmas exactas. Funcion pura testeable.
+  ///
+  /// Los avisos de hora critica (pastilla y anticonceptivo) usan
+  /// exactAllowWhileIdle solo si [canScheduleExact] es verdadero; cualquier
+  /// otro aviso, y esos mismos dos sin el permiso, usan
+  /// inexactAllowWhileIdle. Nunca retorna null.
+  AndroidScheduleMode scheduleModeFor(
+    NotificationKind kind,
+    bool canScheduleExact,
+  ) {
+    if ((kind == NotificationKind.pillReminder ||
+            kind == NotificationKind.contraceptiveReminder) &&
+        canScheduleExact) {
+      return AndroidScheduleMode.exactAllowWhileIdle;
+    }
+    return AndroidScheduleMode.inexactAllowWhileIdle;
+  }
 
   @override
   Future<void> reconcile(List<PlannedNotification> plan) async {

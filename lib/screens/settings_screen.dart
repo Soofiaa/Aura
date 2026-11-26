@@ -325,6 +325,9 @@ class _SettingsScreenState extends State<SettingsScreen>
           minute: hora.minute);
     }
     if (nuevo == actual) return;
+    if (nuevo != null && actual == null) {
+      unawaited(_scheduler.requestExactAlarmsPermission());
+    }
     if (!await _guardar(() => _deviceSettings.setAnticonceptivo(nuevo))) {
       return;
     }

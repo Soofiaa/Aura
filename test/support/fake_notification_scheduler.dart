@@ -24,6 +24,9 @@ class FakeNotificationScheduler implements NotificationScheduler {
   Future<bool> hasPermission() async => permissionGranted;
 
   @override
+  Future<bool> requestExactAlarmsPermission() async => permissionGranted;
+
+  @override
   Future<bool> requestPermission() async {
     requestPermissionCallCount++;
     return permissionGranted;

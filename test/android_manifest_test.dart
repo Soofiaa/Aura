@@ -58,7 +58,9 @@ void main() {
   // el permiso) no puede subir el respaldo cifrado a Google Drive. El
   // respaldo es de la app y opt-in; el backup automatico del sistema sigue
   // apagado en el test de RR-6 de arriba.
-  test('permiso INTERNET declarado para el respaldo en Drive (HU-09)', () {
-    expect(manifest, contains('android.permission.INTERNET'));
+  test('permiso SCHEDULE_EXACT_ALARM declarado para alarmas exactas', () {
+    expect(manifest, contains('android.permission.SCHEDULE_EXACT_ALARM'));
+    expect(manifest, isNot(contains('android.permission.USE_EXACT_ALARM')),
+        reason: 'se declara SCHEDULE_EXACT_ALARM, no USE_EXACT_ALARM');
   });
 }
