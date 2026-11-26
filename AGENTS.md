@@ -58,6 +58,7 @@ Nunca regeneres pubspec.lock.
   (ES/EN, sin publicar en Pages). Pendiente de aprobación; no se envía
   hasta verificar Data Safety en Play Console.
 - Limpieza de docs: actualización de encabezados de anexos, informe y anexo 06 a 1.3.0 (build 9), esquema v7 y 1414 tests.
+- Cierre widget + alarmas exactas: commit 6d3f9f2 (widget cuenta hasta earliest) + commit de cierre (hijo de 6d3f9f2) que conecta scheduleModeFor en _scheduleOne usando canScheduleExactNotifications() en reconcile(), y restaura el test de permiso INTERNET en android_manifest_test. Tests locales 1419 (1418 + 1 nuevo de INTERNET).
 - Siguiente: ampliar la prueba cerrada.
 
 ## Límites por defecto

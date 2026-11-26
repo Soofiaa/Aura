@@ -169,6 +169,13 @@ class FlutterLocalNotificationsScheduler implements NotificationScheduler {
   Future<bool> requestExactAlarmsPermission() async =>
       await _android?.requestExactAlarmsPermission() ?? false;
 
+  /// Puede el sistema programar alarmas exactas? Consulta el plugin; si
+  /// devuelve null (plugin no disponible en esta plataforma/version) o
+  /// false, se asume false y los avisos criticos se programan inexactos.
+  /// Nunca impide programar el aviso.
+  Future<bool> canScheduleExactNotifications() async =>
+      await _android?.canScheduleExactNotifications() ?? false;
+
   /// Elige el modo de programacion de una alarma segun el tipo de aviso y
   /// si el sistema permite alarmas exactas. Funcion pura testeable.
   ///
@@ -206,9 +213,10 @@ class FlutterLocalNotificationsScheduler implements NotificationScheduler {
         firstError ??= e;
       }
     }
+    final canScheduleExact = await canScheduleExactNotifications();
     for (final item in plan.where((p) => !p.due)) {
       try {
-        await _scheduleOne(item);
+        await _scheduleOne(item, canScheduleExact: canScheduleExact);
       } catch (e) {
         firstError ??= e;
       }
@@ -216,7 +224,10 @@ class FlutterLocalNotificationsScheduler implements NotificationScheduler {
     if (firstError != null) throw firstError;
   }
 
-  Future<void> _scheduleOne(PlannedNotification item) async {
+  Future<void> _scheduleOne(
+    PlannedNotification item, {
+    required bool canScheduleExact,
+  }) async {
     final parts = item.date.split('-');
     final scheduled = tz.TZDateTime(
       tz.local,
@@ -233,7 +244,7 @@ class FlutterLocalNotificationsScheduler implements NotificationScheduler {
       item.body,
       scheduled,
       _detailsFor(item.kind),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: scheduleModeFor(item.kind, canScheduleExact),
       matchDateTimeComponents: item.kind == NotificationKind.dailyLogReminder ||
               item.kind == NotificationKind.pillReminder
           ? DateTimeComponents.time
