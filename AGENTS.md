@@ -1,7 +1,7 @@
 # AGENTS.md — Aura
 
 App de registro de ciclos para Android. Flutter + Drift/SQLite esquema v7.
-Versión en prueba cerrada en Google Play: 1.3.0+9. Repo: Soofiaa/Aura.
+Versión en prueba cerrada en Google Play: 1.3.0+10. Repo: Soofiaa/Aura.
 
 ## SDK — obligatorio
 
