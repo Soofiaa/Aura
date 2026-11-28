@@ -110,7 +110,7 @@ class BackupReminderCard extends StatelessWidget {
                 ElevatedButton(
                   onPressed: onCrear,
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
+                    backgroundColor: AppColors.primarySoft,
                     foregroundColor: AppColors.textPrimary,
                     minimumSize: minimo,
                   ),

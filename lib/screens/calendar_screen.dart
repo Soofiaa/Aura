@@ -852,7 +852,7 @@ class _CalendarScreenState extends State<CalendarScreen>
           icon: const Icon(Icons.check),
           label: Text(tr('Confirmar días', 'Confirm days')),
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.primary,
+            backgroundColor: AppColors.primarySoft,
             foregroundColor: AppColors.textPrimary,
             minimumSize: const Size(48, 48),
           ),
@@ -869,7 +869,7 @@ class _CalendarScreenState extends State<CalendarScreen>
           icon: const Icon(Icons.favorite),
           label: Text(tr("Marcar período", "Mark period")),
           style: ElevatedButton.styleFrom(
-            backgroundColor: AppColors.primary,
+            backgroundColor: AppColors.primarySoft,
             foregroundColor: AppColors.textPrimary,
           ),
         ),
@@ -944,7 +944,7 @@ class _CalendarScreenState extends State<CalendarScreen>
         icon: const Icon(Icons.favorite),
         label: Text(tr("Marcar período", "Mark period")),
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
+          backgroundColor: AppColors.primarySoft,
           foregroundColor: AppColors.textPrimary,
           minimumSize: const Size(48, 48),
         ),

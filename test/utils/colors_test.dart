@@ -51,6 +51,8 @@ void main() {
     // Texto (4,5:1).
     minimo('textSecondary sobre el fondo', AppColors.textSecondary, fondo, 4.5);
     minimo('textSecondary sobre blanco', AppColors.textSecondary, blanco, 4.5);
+    minimo('blanco sobre el primario', blanco, AppColors.primary, 4.5);
+    minimo('textPrimary sobre el primario suave', AppColors.textPrimary, AppColors.primarySoft, 4.5);
     // Inicio: el tinte del chip sale del color original (Colors.*) al 15 %.
     minimo('"Confianza: Alta" sobre su tinte', AppColors.confidenceHighText,
         tinte(Colors.green, 0.15), 4.5);
@@ -78,12 +80,23 @@ void main() {
         AppColors.navIndicatorBorder, tema.surfaceContainer, 3);
     minimo('ventana fertil sobre la barra inferior', AppColors.fertile,
         tema.surfaceContainer, 3);
+    // Fase 3: el nuevo lila el borde de la pildora tambien sobre blanco y
+    // sobre el card oscuro (>= 3:1).
+    minimo('borde de la pildora sobre blanco', AppColors.navIndicatorBorder,
+        blanco, 3);
+    minimo('borde de la pildora sobre el card oscuro',
+        AppColors.navIndicatorBorder, AuraColors.dark.card, 3);
 
+    // Fase 3: identidad visual lila-rosada. Los tokens que camban con
+    // esta fase se actualizan aqui; el resto se mantiene.
+    test('primary y background de la fase 3', () {
+      expect(AppColors.primary, const Color(0xFF7C4DBE));
+      expect(AppColors.primarySoft, const Color(0xFFE3D7F2));
+      expect(AppColors.background, const Color(0xFFFBF7FA));
+    });
     test('los rellenos y botones pastel no cambiaron', () {
-      expect(AppColors.primary, const Color(0xFFA8D8EA));
       expect(AppColors.secondary, const Color(0xFFFAD4D8));
       expect(AppColors.accent, const Color(0xFFEE8CA7));
-      expect(AppColors.background, const Color(0xFFF8FAFB));
       expect(AppColors.accentStrong, isNot(AppColors.accent));
     });
 
@@ -125,5 +138,7 @@ void main() {
         AppColors.navIndicatorBorder, tema.surfaceContainer, 3);
     minimo('ventana fertil sobre la barra inferior', AppColors.fertile,
         tema.surfaceContainer, 3);
+    minimo('borde de la pildora sobre el card oscuro',
+        AppColors.navIndicatorBorder, o.card, 3);
   });
 }

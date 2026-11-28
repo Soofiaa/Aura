@@ -1,10 +1,19 @@
 import 'package:flutter/material.dart';
 
 class AppColors {
-  static const Color primary = Color(0xFFA8D8EA);
+  /// Lila profundo: piso para rellenos con texto o iconos BLANCOS
+  /// (blanco sobre él da 5,73:1). Reemplaza el celeste.
+  static const Color primary = Color(0xFF7C4DBE);
+
+  /// Lila suave: piso para rellenos con texto OSCURO.
+  static const Color primarySoft = Color(0xFFE3D7F2);
+
   static const Color secondary = Color(0xFFFAD4D8);
   static const Color accent = Color(0xFFEE8CA7);
-  static const Color background = Color(0xFFF8FAFB);
+
+  /// Blanco rosado; reemplaza 0xFFF8FAFB.
+  static const Color background = Color(0xFFFBF7FA);
+
   static const Color textPrimary = Color(0xFF333333);
   /// Texto secundario: 4,66:1 sobre [background] y 4,88:1 sobre blanco
   /// (antes #777777, 4,28:1).
@@ -34,13 +43,14 @@ class AppColors {
   /// Marcas de ventana fertil y ovulacion del Calendario (HU-05, CP5d-2):
   /// azul de la familia de [primary] (mismo tono, mas oscuro) con
   /// contraste de al menos 3:1 sobre [background] y sobre blanco (ver
-  /// test/utils/colors_test.dart).
+  /// test/utils/colors_test.dart). El azul fertil no se mueve: no debe
+  /// confundirse ni con el rosado del periodo ni con el lila.
   static const Color fertile = Color(0xFF3A8BAA);
 
   /// Borde de la pildora de la pestaña seleccionada (barra inferior):
-  /// el azul de [fertile], 3,32:1 sobre el fondo de la barra. El relleno
-  /// de la pildora no cambia.
-  static const Color navIndicatorBorder = fertile;
+  /// lila de la familia del primario, >= 3:1 sobre el fondo de la barra
+  /// clara y sobre la oscura. El relleno de la pildora no cambia.
+  static const Color navIndicatorBorder = Color(0xFF9668CE);
 
   /// Grosor de los bordes finos (periodo registrado, rango elegido,
   /// barras de sintomas).
@@ -64,6 +74,11 @@ class AuraColors extends ThemeExtension<AuraColors> {
     required this.confidenceMediumText,
     required this.confidenceLowText,
     required this.lateText,
+    required this.phaseMenstrual,
+    required this.phaseFolicular,
+    required this.phaseOvulatoria,
+    required this.phaseLutea,
+    required this.phaseAnticonceptivo,
   });
 
   final Color background;
@@ -82,30 +97,49 @@ class AuraColors extends ThemeExtension<AuraColors> {
   final Color confidenceLowText;
   final Color lateText;
 
+  /// Colores de fase del ciclo (anillo y leyenda). Mismo valor visual en
+  /// ambos temas salvo ajuste de claridad para que no se hundan en el
+  /// oscuro. Valores tomados de cycle_phase_ring.dart (Fase 1).
+  final Color phaseMenstrual;
+  final Color phaseFolicular;
+  final Color phaseOvulatoria;
+  final Color phaseLutea;
+  final Color phaseAnticonceptivo;
+
   static const light = AuraColors(
     background: AppColors.background,
     card: Colors.white,
     textPrimary: AppColors.textPrimary,
     textSecondary: AppColors.textSecondary,
-    chip: Color(0xFFEEEEEE),
-    chipBorder: Color(0xFFE0E0E0),
+    chip: Color(0xFFF5EEF3),
+    chipBorder: Color(0xFFE7D8E4),
     confidenceHighText: AppColors.confidenceHighText,
     confidenceMediumText: AppColors.confidenceMediumText,
     confidenceLowText: AppColors.confidenceLowText,
     lateText: AppColors.lateText,
+    phaseMenstrual: Color(0xFFE59AAE),
+    phaseFolicular: Color(0xFFD9C8EE),
+    phaseOvulatoria: Color(0xFFB391DC),
+    phaseLutea: Color(0xFFEBB9D3),
+    phaseAnticonceptivo: Color(0xFFC4C9CD),
   );
 
   static const dark = AuraColors(
-    background: Color(0xFF15181B),
-    card: Color(0xFF23272B),
+    background: Color(0xFF191419),
+    card: Color(0xFF271E27),
     textPrimary: Color(0xFFE6E6E6),
     textSecondary: Color(0xFFADB3B8),
-    chip: Color(0xFF2E3337),
-    chipBorder: Color(0xFF454B50),
+    chip: Color(0xFF33262F),
+    chipBorder: Color(0xFF4E3A47),
     confidenceHighText: Color(0xFF8BD18E),
     confidenceMediumText: Color(0xFFB4C6CF),
     confidenceLowText: Color(0xFFFFB75E),
     lateText: Color(0xFFFF8A80),
+    phaseMenstrual: Color(0xFFE8A0B4),
+    phaseFolicular: Color(0xFFC9B6E4),
+    phaseOvulatoria: Color(0xFFB08FD8),
+    phaseLutea: Color(0xFFD9A7C7),
+    phaseAnticonceptivo: Color(0xFF8E959B),
   );
 
   @override
