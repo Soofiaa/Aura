@@ -68,6 +68,15 @@ Nunca regeneres pubspec.lock.
   leyenda en texto, ES/EN con tr(), claro y oscuro; no se muestra en
   modo embarazo). Tests locales 1430 (1419 + 11 nuevos); el conteo no
   se reconfirmó desde el log del CI.
+- 1.4.0 Fase 2 (rama feat/consejos-fase-2, NO fusionada a main, sin
+  cambio de versión ni de pubspec.lock): tarjeta "Consejo de bienestar"
+  bajo el anillo de Inicio. Catálogo lib/domain/phase_tips.dart (3
+  consejos ES/EN por tipo de segmento, 15 en total, solo estilo de vida,
+  sin afirmaciones médicas; selección determinista por día de ciclo
+  módulo 3) y widget lib/widgets/phase_tip_card.dart, con las mismas
+  reglas de visibilidad que el anillo (segmento actual y sin modo
+  embarazo). Tests locales 1438 (1430 + 8 nuevos); el conteo no se
+  reconfirmó desde el log del CI.
 - Siguiente: ampliar la prueba cerrada.
 
 ## Límites por defecto
