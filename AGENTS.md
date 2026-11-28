@@ -101,6 +101,13 @@ Nunca regeneres pubspec.lock.
   conservadas. Tests: 1444 (1438 previos + 6 nuevos de colores).
   CI: success en run 46098878145 sobre SHA 9a5afe8
   (https://github.com/Soofiaa/Aura/actions/runs/46098878145).
+- Bump 1.4.0+11 (main): commit 3176d376dd3ccc54a1fc117468c56421a530c4b7
+  ("chore: versión 1.4.0+11"; pubspec.yaml y lib/utils/app_version.dart),
+  sobre 547c92b. Local: pub get --enforce-lockfile OK, analyze sin
+  issues, test 1444 en verde. CI del commit de bump: no verificado.
+  AAB: build\app\outputs\bundle\release\app-release.aab, 68191012 bytes,
+  SHA-256 a09385af22ba7c62d8a3c8999ff2fdda622624dae94df5c83c936c71a5fb11dc
+  (certutil). Subida a Play Console: manual, pendiente.
 - Siguiente: ampliar la prueba cerrada.
 
 ## Límites por defecto
