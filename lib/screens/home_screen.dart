@@ -12,6 +12,7 @@ import '../domain/current_period.dart';
 import '../domain/cycle_phase_segments.dart';
 import '../domain/cycle_predictor.dart';
 import '../widgets/cycle_phase_ring.dart';
+import '../widgets/phase_tip_card.dart';
 import '../domain/fertile_marks.dart';
 import '../utils/colors.dart';
 import '../utils/date_labels.dart';
@@ -298,6 +299,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           segments: segments,
                           currentDayOfCycle:
                               cycleDayOf(prediction as ActivePrediction),
+                        ),
+                        const SizedBox(height: 12),
+                        PhaseTipCard(
+                          type: segmentoActual.type,
+                          cycleDay: cycleDayOf(prediction),
                         ),
                       ],
                       StreamBuilder<DailyLogRow?>(
