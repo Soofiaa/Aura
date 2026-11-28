@@ -9,7 +9,9 @@ import '../data/notifications/notification_reconciler.dart';
 import '../data/repositories/cycle_repository.dart';
 import '../domain/backup_reminder.dart';
 import '../domain/current_period.dart';
+import '../domain/cycle_phase_segments.dart';
 import '../domain/cycle_predictor.dart';
+import '../widgets/cycle_phase_ring.dart';
 import '../domain/fertile_marks.dart';
 import '../utils/colors.dart';
 import '../utils/date_labels.dart';
@@ -255,6 +257,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   today: _today,
                   config: inputs?.config ?? const PredictionConfig(),
                 );
+          final segments = getCyclePhaseSegments(
+            cycles: inputs?.cycles ?? const [],
+            prediction: prediction,
+            today: _today,
+            showFertileWindow: inputs?.showFertileWindow ?? true,
+          );
+          final segmentoActual =
+              segments.where((s) => s.isCurrent).firstOrNull;
           final current = findCurrentPeriod(
               cycles: inputs?.cycles ?? const [], today: _today);
           // #17: los botones de accion quedan fijos abajo, fuera del
@@ -282,6 +292,14 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         _buildPredictionCard(prediction,
                             mostrarFertilidad: inputs?.showFertileWindow ?? true,
                             enCurso: _periodoEnCurso(prediction, current)),
+                      if (!embarazada && segmentoActual != null) ...[
+                        const SizedBox(height: 12),
+                        CyclePhaseRing(
+                          segments: segments,
+                          currentDayOfCycle:
+                              cycleDayOf(prediction as ActivePrediction),
+                        ),
+                      ],
                       StreamBuilder<DailyLogRow?>(
                         stream: _todayStream,
                         builder: (context, todaySnapshot) {

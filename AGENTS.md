@@ -59,6 +59,15 @@ Nunca regeneres pubspec.lock.
   hasta verificar Data Safety en Play Console.
 - Limpieza de docs: actualización de encabezados de anexos, informe y anexo 06 a 1.3.0 (build 9), esquema v7 y 1414 tests.
 - Cierre widget + alarmas exactas: commit 6d3f9f2 (widget cuenta hasta earliest) + commit de cierre (hijo de 6d3f9f2) que conecta scheduleModeFor en _scheduleOne usando canScheduleExactNotifications() en reconcile(), y restaura el test de permiso INTERNET en android_manifest_test. Tests locales 1419 (1418 + 1 nuevo de INTERNET).
+- 1.4.0 Fase 1 (rama feat/anillo-fases-inicio, NO fusionada a main,
+  sin cambio de versión ni de pubspec.lock): anillo de fases del ciclo
+  en Inicio. Dominio nuevo lib/domain/cycle_phase_segments.dart (solo
+  lee la predicción y fertile_marks; vacío sin predicción o sin ventana
+  visible; con anticonceptivo hormonal solo Menstruación y
+  Anticonceptivo) y widget lib/widgets/cycle_phase_ring.dart (donut con
+  leyenda en texto, ES/EN con tr(), claro y oscuro; no se muestra en
+  modo embarazo). Tests locales 1430 (1419 + 11 nuevos); el conteo no
+  se reconfirmó desde el log del CI.
 - Siguiente: ampliar la prueba cerrada.
 
 ## Límites por defecto
