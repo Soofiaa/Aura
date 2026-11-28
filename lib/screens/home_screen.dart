@@ -593,7 +593,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           ElevatedButton(
             onPressed: _sigue,
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
+              backgroundColor: AppColors.primarySoft,
               foregroundColor: AppColors.textPrimary,
               minimumSize: minimo,
             ),

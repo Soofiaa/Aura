@@ -6,6 +6,7 @@ import '../data/repositories/cycle_repository.dart';
 import '../utils/date_labels.dart';
 import '../utils/day_key.dart';
 import '../widgets/symptom_selector.dart';
+import '../widgets/aura_card.dart';
 import '../utils/app_snackbar.dart';
 import '../utils/aura_localizations.dart';
 import '../utils/colors.dart';
@@ -263,14 +264,11 @@ class _AddCycleScreenState extends State<AddCycleScreen> {
                       const SizedBox(height: 5),
                       GestureDetector(
                         onTap: _elegirFecha,
-                        child: Container(
+                        child: AuraCard(
                           padding:
                           const EdgeInsets.symmetric(vertical: 12, horizontal: 15),
-                          decoration: BoxDecoration(
-                            color: context.aura.card,
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: context.aura.chipBorder),
-                          ),
+                          borderRadius: 10,
+                          borderColor: context.aura.chipBorder,
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [

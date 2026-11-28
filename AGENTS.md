@@ -77,6 +77,30 @@ Nunca regeneres pubspec.lock.
   reglas de visibilidad que el anillo (segmento actual y sin modo
   embarazo). Tests locales 1438 (1430 + 8 nuevos); el conteo no se
   reconfirmó desde el log del CI.
+- 1.4.0 Fase 3 (rama feat/identidad-visual-fase-3, NO fusionada a main,
+  sin cambio de versión ni de pubspec.lock, sin nuevas dependencias):
+  identidad visual lila-rosada + tarjetas consistentes.
+  Parte A: lib/utils/colors.dart con primary=0xFF7C4DBE, primarySoft=0xFFE3D7F2,
+  background=0xFFFBF7FA, navIndicatorBorder=0xFF9668CE; accentStrong y
+  fertile sin cambio; colores de fase como tokens de AuraColors (light/dark)
+  y el anillo los lee desde context.aura (sin tabla local). Commit 9a5afe8.
+  Parte B: 5 usos de AppColors.primary pasaron a primarySoft (botones con
+  texto oscuro); 3 mantenidos en primary (seedColor, AppBar claro, icono de
+  error).
+  Parte C: lib/widgets/aura_card.dart (AuraCard). Anillo y tarjeta de
+  consejos usan AuraCard. stats_screen: _StatCard convertido. add_cycle:
+  selector de fecha convertido. calendar_screen, settings_screen (con
+  respaldos) y onboarding: sin tarjetas de contenido convertibles (solo
+  botones, campos de texto, calendario y secciones planas de ListTile;
+  envolverlas cambiaría layout, prohibido).
+  Parte D: test/utils/colors_test.dart con valores fijos de
+  primary/background/primarySoft actualizados y 6 aserciones nuevas de
+  contraste (blanco sobre primary >=4,5; textPrimary sobre primarySoft
+  >=4,5; navIndicatorBorder >=3 sobre blanco y card oscuro;
+  textSecondary >=4,5 sobre background claro). Todas las existentes
+  conservadas. Tests: 1444 (1438 previos + 6 nuevos de colores).
+  CI: success en run 46098878145 sobre SHA 9a5afe8
+  (https://github.com/Soofiaa/Aura/actions/runs/46098878145).
 - Siguiente: ampliar la prueba cerrada.
 
 ## Límites por defecto

@@ -5,9 +5,11 @@ import 'package:flutter/material.dart';
 import '../domain/cycle_phase_segments.dart';
 import '../utils/aura_localizations.dart';
 import '../utils/colors.dart';
+import 'aura_card.dart';
 
 /// Anillo de fases del ciclo para Inicio. El anillo es solo visual: la
 /// leyenda de abajo es su alternativa en texto (y la que lee TalkBack).
+/// Los colores de fase se leen del tema (Fase 3 de 1.4.0).
 class CyclePhaseRing extends StatelessWidget {
   final List<CyclePhaseSegment> segments;
   final int currentDayOfCycle;
@@ -23,20 +25,8 @@ class CyclePhaseRing extends StatelessWidget {
     final aura = context.aura;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final current = segments.where((s) => s.isCurrent).firstOrNull;
-    return Container(
-      width: double.infinity,
+    return AuraCard(
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: aura.card,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.05),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
       child: Column(
         children: [
           ExcludeSemantics(
@@ -48,7 +38,11 @@ class CyclePhaseRing extends StatelessWidget {
                 children: [
                   CustomPaint(
                     size: const Size(180, 180),
-                    painter: _RingPainter(segments: segments, dark: dark),
+                    painter: _RingPainter(
+                      segments: segments,
+                      aura: aura,
+                      dark: dark,
+                    ),
                   ),
                   SizedBox(
                     width: 110,
@@ -86,7 +80,7 @@ class CyclePhaseRing extends StatelessWidget {
             spacing: 16,
             runSpacing: 8,
             children: [
-              for (final s in segments) _legendItem(context, s, dark),
+              for (final s in segments) _legendItem(context, s),
             ],
           ),
         ],
@@ -94,7 +88,7 @@ class CyclePhaseRing extends StatelessWidget {
     );
   }
 
-  Widget _legendItem(BuildContext context, CyclePhaseSegment s, bool dark) {
+  Widget _legendItem(BuildContext context, CyclePhaseSegment s) {
     final aura = context.aura;
     return Row(
       mainAxisSize: MainAxisSize.min,
@@ -103,7 +97,7 @@ class CyclePhaseRing extends StatelessWidget {
           width: 10,
           height: 10,
           decoration: BoxDecoration(
-              color: _color(s.type, dark), shape: BoxShape.circle),
+              color: _color(aura, s.type), shape: BoxShape.circle),
         ),
         const SizedBox(width: 6),
         Flexible(
@@ -131,26 +125,22 @@ String _label(CyclePhaseSegmentType t) => switch (t) {
         tr('Anticonceptivo', 'Contraceptive'),
     };
 
-/// Rosa empolvado y lila, suaves; en oscuro un poco mas claros para que
-/// no se hundan en la tarjeta.
-Color _color(CyclePhaseSegmentType t, bool dark) => switch (t) {
-      CyclePhaseSegmentType.menstrual =>
-        dark ? const Color(0xFFE8A0B4) : const Color(0xFFE59AAE),
-      CyclePhaseSegmentType.folicular =>
-        dark ? const Color(0xFFC9B6E4) : const Color(0xFFD9C8EE),
-      CyclePhaseSegmentType.ovulatoria =>
-        dark ? const Color(0xFFB08FD8) : const Color(0xFFB391DC),
-      CyclePhaseSegmentType.lutea =>
-        dark ? const Color(0xFFD9A7C7) : const Color(0xFFEBB9D3),
-      CyclePhaseSegmentType.anticonceptivo =>
-        dark ? const Color(0xFF8E959B) : const Color(0xFFC4C9CD),
+/// Colores de fase leídos del tema: misma paleta en ambos temas, con el
+/// ajuste de claridad del oscuro para que no se hunda en la tarjeta.
+Color _color(AuraColors aura, CyclePhaseSegmentType t) => switch (t) {
+      CyclePhaseSegmentType.menstrual => aura.phaseMenstrual,
+      CyclePhaseSegmentType.folicular => aura.phaseFolicular,
+      CyclePhaseSegmentType.ovulatoria => aura.phaseOvulatoria,
+      CyclePhaseSegmentType.lutea => aura.phaseLutea,
+      CyclePhaseSegmentType.anticonceptivo => aura.phaseAnticonceptivo,
     };
 
 class _RingPainter extends CustomPainter {
   final List<CyclePhaseSegment> segments;
+  final AuraColors aura;
   final bool dark;
 
-  _RingPainter({required this.segments, required this.dark});
+  _RingPainter({required this.segments, required this.aura, required this.dark});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -164,8 +154,9 @@ class _RingPainter extends CustomPainter {
     for (final s in segments) {
       final sweep = s.length / total * 2 * pi;
       // Actual y pasado a opacidad completa; futuro atenuado (estimacion).
-      final color = _color(s.type, dark)
-          .withValues(alpha: s.isFuture ? (dark ? 0.35 : 0.45) : 1);
+      final color = _color(aura, s.type).withValues(
+        alpha: s.isFuture ? (dark ? 0.35 : 0.45) : 1,
+      );
       canvas.drawArc(
         rect,
         angle,
@@ -182,5 +173,5 @@ class _RingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RingPainter old) =>
-      old.dark != dark || old.segments != segments;
+      old.aura != aura || old.dark != dark || old.segments != segments;
 }
