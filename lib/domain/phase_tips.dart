@@ -102,22 +102,22 @@ const Map<CyclePhaseSegmentType, List<PhaseTip>> phaseTips = {
   ],
   CyclePhaseSegmentType.anticonceptivo: [
     PhaseTip(
-      'Intenta tomar tu método a la misma hora todos los días; una alarma '
-          'o un hábito fijo, como lavarte los dientes, ayuda a recordarlo.',
-      'Try to take your method at the same time every day; an alarm or a '
-          'fixed habit, like brushing your teeth, helps you remember.',
+      'Sigue la pauta de tu método con constancia; una alarma o un hábito fijo, '
+          'como lavarte los dientes, ayuda a no olvidarlo.',
+      "Follow your method's schedule consistently; an alarm or a fixed habit, "
+          'like brushing your teeth, helps you not to forget it.',
     ),
     PhaseTip(
-      'Si se te pasa una toma, revisa las indicaciones de tu método o '
-          'consulta con tu profesional de salud sobre qué hacer.',
-      'If you miss a dose, check the instructions for your method or ask '
-          'your healthcare professional what to do.',
+      'Si olvidas una toma o un cambio programado de tu método, revisa sus '
+          'indicaciones o consulta con tu profesional de salud sobre qué hacer.',
+      'If you miss a dose or a scheduled change of your method, check its '
+          'instructions or ask your healthcare professional what to do.',
     ),
     PhaseTip(
-      'Si tu método incluye una semana de pausa, es un buen momento para '
-          'descansar bien y mantenerte hidratada.',
-      'If your method includes a break week, it can be a good time to '
-          'rest well and stay hydrated.',
+      'Dormir bien, moverte con suavidad y mantenerte hidratada son formas '
+          'simples de cuidarte en cualquier etapa de tu método.',
+      'Sleeping well, moving gently and staying hydrated are simple ways to '
+          'look after yourself at any stage of your method.',
     ),
   ],
 };
