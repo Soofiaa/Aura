@@ -11,8 +11,8 @@ class AppColors {
   static const Color secondary = Color(0xFFFAD4D8);
   static const Color accent = Color(0xFFEE8CA7);
 
-  /// Blanco rosado; reemplaza 0xFFF8FAFB.
-  static const Color background = Color(0xFFFBF7FA);
+  /// Fondo crema de Inicio (rediseño floral Fase 1); reemplaza 0xFFF8FAFB.
+  static const Color background = Color(0xFFFBF6EF);
 
   static const Color textPrimary = Color(0xFF333333);
   /// Texto secundario: 4,66:1 sobre [background] y 4,88:1 sobre blanco
@@ -79,6 +79,11 @@ class AuraColors extends ThemeExtension<AuraColors> {
     required this.phaseOvulatoria,
     required this.phaseLutea,
     required this.phaseAnticonceptivo,
+    required this.phaseMenstrualStrong,
+    required this.phaseFolicularStrong,
+    required this.phaseOvulatoriaStrong,
+    required this.phaseLuteaStrong,
+    required this.phaseAnticonceptivoStrong,
   });
 
   final Color background;
@@ -106,6 +111,14 @@ class AuraColors extends ThemeExtension<AuraColors> {
   final Color phaseLutea;
   final Color phaseAnticonceptivo;
 
+  /// Versión FUERTE del color de fase para el día de hoy en la rueda de
+  /// días. Blancco sobre cada uno de estos tokens claro da al menos 3:1.
+  final Color phaseMenstrualStrong;
+  final Color phaseFolicularStrong;
+  final Color phaseOvulatoriaStrong;
+  final Color phaseLuteaStrong;
+  final Color phaseAnticonceptivoStrong;
+
   static const light = AuraColors(
     background: AppColors.background,
     card: Colors.white,
@@ -122,6 +135,11 @@ class AuraColors extends ThemeExtension<AuraColors> {
     phaseOvulatoria: Color(0xFFB391DC),
     phaseLutea: Color(0xFFEBB9D3),
     phaseAnticonceptivo: Color(0xFFC4C9CD),
+    phaseMenstrualStrong: Color(0xFFD16A86),
+    phaseFolicularStrong: Color(0xFF9B7ED0),
+    phaseOvulatoriaStrong: Color(0xFF8A5FC0),
+    phaseLuteaStrong: Color(0xFFCE6B9C),
+    phaseAnticonceptivoStrong: Color(0xFF7E8891),
   );
 
   static const dark = AuraColors(
@@ -140,6 +158,11 @@ class AuraColors extends ThemeExtension<AuraColors> {
     phaseOvulatoria: Color(0xFFB08FD8),
     phaseLutea: Color(0xFFD9A7C7),
     phaseAnticonceptivo: Color(0xFF8E959B),
+    phaseMenstrualStrong: Color(0xFFC96A84),
+    phaseFolicularStrong: Color(0xFFA98BDB),
+    phaseOvulatoriaStrong: Color(0xFF9A76CC),
+    phaseLuteaStrong: Color(0xFFCE82AC),
+    phaseAnticonceptivoStrong: Color(0xFF9AA3AB),
   );
 
   @override

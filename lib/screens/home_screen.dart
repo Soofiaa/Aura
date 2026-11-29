@@ -9,12 +9,16 @@ import '../data/notifications/notification_reconciler.dart';
 import '../data/repositories/cycle_repository.dart';
 import '../domain/backup_reminder.dart';
 import '../domain/current_period.dart';
+import '../domain/cycle_day_cells.dart';
 import '../domain/cycle_phase_segments.dart';
 import '../domain/cycle_predictor.dart';
-import '../widgets/cycle_phase_ring.dart';
+import '../widgets/cycle_day_wheel.dart';
+import '../widgets/floral_corners.dart';
+import '../widgets/floral_divider.dart';
 import '../widgets/phase_tip_card.dart';
 import '../domain/fertile_marks.dart';
 import '../utils/colors.dart';
+import '../utils/floral_typography.dart';
 import '../utils/date_labels.dart';
 import '../utils/day_key.dart';
 import '../utils/period_end_messages.dart';
@@ -271,7 +275,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           // #17: los botones de accion quedan fijos abajo, fuera del
           // scroll (mismo patron que "Guardar registro"): siempre a la
           // vista aunque la tarjeta "Sigue tu periodo hoy?" alargue Inicio.
-          return Column(
+          final contenido = Column(
             children: [
               Expanded(
                 child: SingleChildScrollView(
@@ -287,6 +291,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
                       ),
                       const SizedBox(height: 20),
+                      const FloralDivider(),
                       if (enPausa)
                         _buildPregnancyCard(inputs!.pregnancies.last)
                       else
@@ -295,12 +300,22 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             enCurso: _periodoEnCurso(prediction, current)),
                       if (!embarazada && segmentoActual != null) ...[
                         const SizedBox(height: 12),
-                        CyclePhaseRing(
-                          segments: segments,
-                          currentDayOfCycle:
-                              cycleDayOf(prediction as ActivePrediction),
+                        const FloralDivider(),
+                        CycleDayWheel(
+                          cells: buildCycleDayCells(
+                            segments: segments,
+                            prediction: prediction as ActivePrediction,
+                            fertileMarks: visibleFertileMarks(prediction,
+                                showFertileWindow:
+                                    inputs?.showFertileWindow ?? true),
+                          ),
+                          currentDayLabel: tr(
+                              'Día ${cycleDayOf(prediction)}',
+                              'Day ${cycleDayOf(prediction)}'),
+                          phaseLabelText: phaseLabel(segmentoActual.type),
                         ),
                         const SizedBox(height: 12),
+                        const FloralDivider(),
                         PhaseTipCard(
                           type: segmentoActual.type,
                           cycleDay: cycleDayOf(prediction),
@@ -383,6 +398,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               ),
             ],
           );
+          // Esquinas florales tras el contenido, solo en tema claro.
+          if (Theme.of(context).brightness == Brightness.dark) return contenido;
+          return Stack(children: [const FloralCorners(), contenido]);
         },
       ),
     );
@@ -504,7 +522,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         const SizedBox(height: 10),
         Text(
           tr("Aún no hay datos suficientes", "Not enough data yet"),
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: floralSerifStyle(fontSize: 24),
           textAlign: TextAlign.center,
         ),
         const SizedBox(height: 8),
@@ -747,7 +765,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         const SizedBox(height: 10),
         Text(
           fase.label,
-          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+          style: floralSerifStyle(fontSize: 24),
         ),
       ],
       const SizedBox(height: 15),

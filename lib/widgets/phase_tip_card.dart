@@ -4,6 +4,7 @@ import '../domain/cycle_phase_segments.dart';
 import '../domain/phase_tips.dart';
 import '../utils/aura_localizations.dart';
 import '../utils/colors.dart';
+import '../utils/floral_typography.dart';
 import 'aura_card.dart';
 
 /// Consejo de bienestar del día para la fase actual, bajo el anillo de
@@ -31,11 +32,7 @@ class PhaseTipCard extends StatelessWidget {
             header: true,
             child: Text(
               tr('Consejo de bienestar', 'Wellness tip'),
-              style: TextStyle(
-                fontSize: 16,
-                fontWeight: FontWeight.w600,
-                color: aura.textPrimary,
-              ),
+              style: floralSerifStyle(fontSize: 22, color: aura.textPrimary),
             ),
           ),
           const SizedBox(height: 8),

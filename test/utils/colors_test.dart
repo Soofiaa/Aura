@@ -92,8 +92,20 @@ void main() {
     test('primary y background de la fase 3', () {
       expect(AppColors.primary, const Color(0xFF7C4DBE));
       expect(AppColors.primarySoft, const Color(0xFFE3D7F2));
-      expect(AppColors.background, const Color(0xFFFBF7FA));
+      expect(AppColors.background, const Color(0xFFFBF6EF));
     });
+    // Rediseno floral: blanco sobre cada color fuerte de fase (hoy en la
+    // rueda), >= 3:1 en claro.
+    final fuertes = {
+      'menstrual': AuraColors.light.phaseMenstrualStrong,
+      'folicular': AuraColors.light.phaseFolicularStrong,
+      'ovulatoria': AuraColors.light.phaseOvulatoriaStrong,
+      'lutea': AuraColors.light.phaseLuteaStrong,
+      'anticonceptivo': AuraColors.light.phaseAnticonceptivoStrong,
+    };
+    for (final e in fuertes.entries) {
+      minimo('blanco sobre phase ${e.key} fuerte', blanco, e.value, 3);
+    }
     test('los rellenos y botones pastel no cambiaron', () {
       expect(AppColors.secondary, const Color(0xFFFAD4D8));
       expect(AppColors.accent, const Color(0xFFEE8CA7));

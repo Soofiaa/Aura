@@ -10,7 +10,7 @@ import 'package:aura/domain/cycle_phase_segments.dart';
 import 'package:aura/domain/phase_tips.dart';
 import 'package:aura/screens/home_screen.dart';
 import 'package:aura/utils/day_key.dart';
-import 'package:aura/widgets/cycle_phase_ring.dart';
+import 'package:aura/widgets/cycle_day_wheel.dart';
 import 'package:aura/widgets/phase_tip_card.dart';
 
 import '../support/fake_backup.dart';
@@ -71,7 +71,7 @@ void main() {
     expect(find.text(esperado), findsOneWidget);
     // Debajo del anillo.
     expect(tester.getTopLeft(find.byType(PhaseTipCard)).dy,
-        greaterThan(tester.getBottomLeft(find.byType(CyclePhaseRing)).dy));
+        greaterThan(tester.getBottomLeft(find.byType(CycleDayWheel)).dy));
     await db.close();
   });
 

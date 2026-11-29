@@ -108,6 +108,20 @@ Nunca regeneres pubspec.lock.
   AAB: build\app\outputs\bundle\release\app-release.aab, 68191012 bytes,
   SHA-256 a09385af22ba7c62d8a3c8999ff2fdda622624dae94df5c83c936c71a5fb11dc
   (certutil). Subida a Play Console: manual, pendiente.
+- Rediseño floral Fase 1 (rama feat/floral-inicio, NO fusionada a main,
+  sin cambio de versión ni de pubspec.lock): Inicio con rueda de días.
+  lib/domain/cycle_day_cells.dart (una celda por día de ciclo, sobre los
+  segmentos existentes), lib/widgets/cycle_day_wheel.dart (reemplaza y
+  elimina cycle_phase_ring.dart y su test), tokens phase*Strong en
+  AuraColors, fondo crema 0xFFFBF6EF, esquinas florales (solo tema claro,
+  multiply 0,9) y FloralDivider en las tarjetas de Inicio. Cormorant
+  Garamond: el repo oficial de Google Fonts solo publica la fuente
+  variable (CormorantGaramond[wght].ttf), así que va un solo archivo
+  (CormorantGaramond-Variable.ttf) y el peso sale del eje wght, no los
+  tres estáticos pedidos. Flutter usado: 3.44.8 (el de OneDrive), no
+  3.44.9. Tests locales 1457 (1444 − 3 + 16); el conteo no se
+  reconfirmó desde el log del CI. Sin verificar en emulador ni en
+  teléfono: el aspecto visual de la rueda y las esquinas no se vio.
 - Siguiente: ampliar la prueba cerrada.
 
 ## Límites por defecto
