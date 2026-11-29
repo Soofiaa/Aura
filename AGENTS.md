@@ -116,3 +116,18 @@ No cambies la versión, pubspec.lock, lib/ ni .github/workflows/ci.yml
 salvo que la fase lo pida explícitamente. No toques el modo embarazo
 ni la lógica de ciclos salvo que la fase lo pida. Si un test falla,
 repórtalo con nombre y archivo; no lo corrijas en silencio.
+
+## Emulador Android (Windows, rutas por %LOCALAPPDATA%: válidas en ambos PCs)
+- AVDs existentes: aura_android15 (Aura, Android 15) y petpal_audit (PetPal).
+  NO crear AVDs nuevos sin pedirlo: usa el del proyecto.
+- SDK: $env:LOCALAPPDATA\Android\Sdk (ANDROID_HOME ya está configurado en el sistema).
+  adb y emulator NO están garantizados en el PATH de la sesión: usa siempre rutas
+  completas desde $env:LOCALAPPDATA\Android\Sdk (platform-tools\adb.exe, emulator\emulator.exe).
+- Encender sin bloquear la sesión (PowerShell):
+  Start-Process "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -ArgumentList "-avd", "<AVD>", "-no-boot-anim"
+  Esperar: adb wait-for-device + adb shell getprop sys.boot_completed == 1 antes de operar.
+- Correr/probar la app: flutter run -d emulator-5554 | flutter test | adb install <apk>
+- Ver lo que ve el usuario: adb exec-out screencap -p > <archivo>.png
+- Apagar al terminar la tarea, salvo que se pida dejarlo encendido: adb emu kill
+- El emulador es entorno de prueba con datos de prueba. Está permitido reinstalar
+  y hasta wipear el AVD si hace falta; lo que NUNCA se toca es el teléfono real de Sofia.
