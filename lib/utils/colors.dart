@@ -52,6 +52,15 @@ class AppColors {
   /// clara y sobre la oscura. El relleno de la pildora no cambia.
   static const Color navIndicatorBorder = Color(0xFF9668CE);
 
+  /// Degradado aurora del fondo de Inicio (solo tema claro), de arriba a
+  /// abajo en los stops 0 / 0,45 / 1. Las paradas inicialmente pedidas
+  /// (0xFFF6D9E3 y 0xFFE9DFF5) daban 3,71:1 y 3,80:1 con [textSecondary];
+  /// se aclararon dentro de su familia hasta >= 4,5:1. Contrastes en
+  /// test/utils/colors_test.dart.
+  static const Color auroraTop = Color(0xFFFCF4F7);
+  static const Color auroraMid = Color(0xFFF8F5FC);
+  static const Color auroraBottom = Color(0xFFFBF6EF);
+
   /// Grosor de los bordes finos (periodo registrado, rango elegido,
   /// barras de sintomas).
   static const double thinBorderWidth = 1.5;

@@ -7,7 +7,6 @@ import '../domain/cycle_phase_segments.dart';
 import '../utils/aura_localizations.dart';
 import '../utils/colors.dart';
 import '../utils/floral_typography.dart';
-import 'aura_card.dart';
 
 /// Ciruela oscuro de los números de día (tema claro).
 const Color _plum = Color(0xFF4A2A4A);
@@ -58,7 +57,10 @@ class CycleDayWheel extends StatelessWidget {
     final aura = context.aura;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final ranges = _ranges(cells);
-    return AuraCard(
+    // Sin tarjeta opaca: huecos entre celdas y centro dejan ver el fondo
+    // (el degradado aurora de Inicio).
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
         children: [
           ExcludeSemantics(

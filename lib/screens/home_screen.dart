@@ -13,8 +13,6 @@ import '../domain/cycle_day_cells.dart';
 import '../domain/cycle_phase_segments.dart';
 import '../domain/cycle_predictor.dart';
 import '../widgets/cycle_day_wheel.dart';
-import '../widgets/floral_corners.dart';
-import '../widgets/floral_divider.dart';
 import '../widgets/phase_tip_card.dart';
 import '../domain/fertile_marks.dart';
 import '../utils/colors.dart';
@@ -291,7 +289,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                         style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
                       ),
                       const SizedBox(height: 20),
-                      const FloralDivider(),
                       if (enPausa)
                         _buildPregnancyCard(inputs!.pregnancies.last)
                       else
@@ -300,7 +297,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             enCurso: _periodoEnCurso(prediction, current)),
                       if (!embarazada && segmentoActual != null) ...[
                         const SizedBox(height: 12),
-                        const FloralDivider(),
                         CycleDayWheel(
                           cells: buildCycleDayCells(
                             segments: segments,
@@ -315,7 +311,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           phaseLabelText: phaseLabel(segmentoActual.type),
                         ),
                         const SizedBox(height: 12),
-                        const FloralDivider(),
                         PhaseTipCard(
                           type: segmentoActual.type,
                           cycleDay: cycleDayOf(prediction),
@@ -398,9 +393,24 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               ),
             ],
           );
-          // Esquinas florales tras el contenido, solo en tema claro.
+          // Fondo aurora tras todo el contenido, solo en tema claro.
           if (Theme.of(context).brightness == Brightness.dark) return contenido;
-          return Stack(children: [const FloralCorners(), contenido]);
+          return DecoratedBox(
+            key: const Key('inicio-aurora'),
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  AppColors.auroraTop,
+                  AppColors.auroraMid,
+                  AppColors.auroraBottom,
+                ],
+                stops: [0, 0.45, 1],
+              ),
+            ),
+            child: contenido,
+          );
         },
       ),
     );

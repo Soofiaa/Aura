@@ -94,6 +94,16 @@ void main() {
       expect(AppColors.primarySoft, const Color(0xFFE3D7F2));
       expect(AppColors.background, const Color(0xFFFBF6EF));
     });
+    // Fondo aurora de Inicio: el peor caso es la parada superior (ahi vive
+    // el saludo). Se probo tambien el original 0xFFF6D9E3: daba 3,71:1.
+    minimo('textPrimary sobre la parada superior del aurora',
+        AppColors.textPrimary, AppColors.auroraTop, 7);
+    minimo('textSecondary sobre la parada superior del aurora',
+        AppColors.textSecondary, AppColors.auroraTop, 4.5);
+    minimo('textSecondary sobre la parada media del aurora',
+        AppColors.textSecondary, AppColors.auroraMid, 4.5);
+    minimo('textSecondary sobre la parada inferior del aurora',
+        AppColors.textSecondary, AppColors.auroraBottom, 4.5);
     // Rediseno floral: blanco sobre cada color fuerte de fase (hoy en la
     // rueda), >= 3:1 en claro.
     final fuertes = {

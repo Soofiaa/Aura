@@ -113,8 +113,9 @@ Nunca regeneres pubspec.lock.
   lib/domain/cycle_day_cells.dart (una celda por día de ciclo, sobre los
   segmentos existentes), lib/widgets/cycle_day_wheel.dart (reemplaza y
   elimina cycle_phase_ring.dart y su test), tokens phase*Strong en
-  AuraColors, fondo crema 0xFFFBF6EF, esquinas florales (solo tema claro,
-  multiply 0,9) y FloralDivider en las tarjetas de Inicio. Cormorant
+  AuraColors y fondo crema 0xFFFBF6EF. (Las esquinas florales y el
+  FloralDivider de este primer commit se eliminaron en el ajuste de
+  abajo.) Cormorant
   Garamond: el repo oficial de Google Fonts solo publica la fuente
   variable (CormorantGaramond[wght].ttf), así que va un solo archivo
   (CormorantGaramond-Variable.ttf) y el peso sale del eje wght, no los
@@ -122,6 +123,19 @@ Nunca regeneres pubspec.lock.
   3.44.9. Tests locales 1457 (1444 − 3 + 16); el conteo no se
   reconfirmó desde el log del CI. Sin verificar en emulador ni en
   teléfono: el aspecto visual de la rueda y las esquinas no se vio.
+- Rediseño floral Fase 1, ajuste (misma rama, tras ver la fase en
+  pantalla): fuera esquinas, FloralDivider y los dos assets webp (y su
+  declaración en pubspec). Inicio en tema claro lleva un degradado
+  aurora vertical en código (stops 0 / 0,45 / 1; clave inicio-aurora);
+  el oscuro queda plano. La rueda ya no va en AuraCard: huecos y centro
+  transparentes sobre el fondo. Las paradas pedidas (0xFFF6D9E3 y
+  0xFFE9DFF5) daban 3,71:1 y 3,80:1 con textSecondary, así que se
+  aclararon: auroraTop 0xFFFCF4F7 y auroraMid 0xFFF8F5FC (4,51 y 4,52:1);
+  auroraBottom 0xFFFBF6EF sin cambio (4,54:1). textPrimary sobre auroraTop
+  11,69:1. Tests locales 1462 (1457 + 4 de contraste + 1 de widget: 3
+  nuevos − 2 de esquinas); no reconfirmado desde el log del CI.
+  Sin verificar en emulador: el aspecto del degradado y de la rueda sin
+  tarjeta no se vio.
 - Siguiente: ampliar la prueba cerrada.
 
 ## Límites por defecto

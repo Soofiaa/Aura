@@ -10,8 +10,8 @@ import 'package:aura/main.dart' show auraTheme;
 import 'package:aura/screens/home_screen.dart';
 import 'package:aura/utils/day_key.dart';
 import 'package:aura/widgets/cycle_day_wheel.dart';
-import 'package:aura/widgets/floral_corners.dart';
-import 'package:aura/widgets/floral_divider.dart';
+import 'package:aura/utils/colors.dart';
+import 'package:aura/widgets/aura_card.dart';
 
 import '../support/fake_backup.dart';
 import '../support/fake_notification_scheduler.dart';
@@ -102,24 +102,46 @@ void main() {
     await db.close();
   });
 
-  testWidgets('tema claro: esquinas florales y separadores', (tester) async {
+  testWidgets('tema claro: degradado aurora presente, sin flores',
+      (tester) async {
     await tresCiclos();
     await pumpInicio(tester);
 
-    expect(find.byType(FloralCorners), findsOneWidget);
-    expect(find.byType(FloralDivider), findsWidgets);
+    final aurora = find.byKey(const Key('inicio-aurora'));
+    expect(aurora, findsOneWidget);
+    final deco = tester.widget<DecoratedBox>(aurora).decoration as BoxDecoration;
+    final g = deco.gradient as LinearGradient;
+    expect(g.colors,
+        [AppColors.auroraTop, AppColors.auroraMid, AppColors.auroraBottom]);
+    expect(g.stops, [0, 0.45, 1]);
+    expect(g.begin, Alignment.topCenter);
+    expect(g.end, Alignment.bottomCenter);
+    // Ya no hay imagenes ni el separador con icono.
+    expect(find.byType(Image), findsNothing);
+    expect(find.byIcon(Icons.local_florist), findsNothing);
     await db.close();
   });
 
-  testWidgets('tema oscuro: sin esquinas florales, el separador con icono si',
+  testWidgets('tema oscuro: sin degradado, fondo plano, sin flores',
       (tester) async {
     await tresCiclos();
     await pumpInicio(tester, brillo: Brightness.dark);
 
     expect(find.byType(CycleDayWheel), findsOneWidget);
-    expect(find.byType(FloralCorners), findsNothing);
+    expect(find.byKey(const Key('inicio-aurora')), findsNothing);
     expect(find.byType(Image), findsNothing);
-    expect(find.byIcon(Icons.local_florist), findsWidgets);
+    expect(find.byIcon(Icons.local_florist), findsNothing);
+    await db.close();
+  });
+
+  testWidgets('la rueda no lleva tarjeta opaca: deja ver el fondo',
+      (tester) async {
+    await tresCiclos();
+    await pumpInicio(tester);
+
+    expect(find.descendant(
+        of: find.byType(CycleDayWheel), matching: find.byType(AuraCard)),
+        findsNothing);
     await db.close();
   });
 
