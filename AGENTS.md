@@ -147,6 +147,14 @@ Nunca regeneres pubspec.lock.
   su propio gris 0xFF717171 para el PDF y NO se tocó. Tests locales 1465
   (1462 + 3: 7 del aurora y de textSecondary, antes 4); no reconfirmado
   desde el log del CI.
+- Rediseño floral Fase 1, AppBar suave (misma rama): en auraTheme
+  (lib/main.dart) el AppBar deja el primario lila; fondo auroraTop en
+  claro y background oscuro (0xFF191419) en oscuro, foregroundColor
+  textPrimary del tema, elevation y scrolledUnderElevation 0, sin tinte
+  ni sombra. Ningún test fijaba el color anterior. Tests locales 1467
+  (1465 + 2 de AppBar en colors_test); no reconfirmado desde el log del
+  CI. Flutter usado: 3.44.8 de OneDrive (C:\tools\flutter-3.44.9 no
+  existe en este PC).
 - Siguiente: ampliar la prueba cerrada.
 
 ## Límites por defecto

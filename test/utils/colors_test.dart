@@ -173,4 +173,20 @@ void main() {
     minimo('borde de la pildora sobre el card oscuro',
         AppColors.navIndicatorBorder, o.card, 3);
   });
+
+  // Rediseño floral: AppBar sin color solido, sin sombra ni tinte.
+  for (final (brillo, fondo, texto) in [
+    (Brightness.light, AppColors.auroraTop, AppColors.textPrimary),
+    (Brightness.dark, AuraColors.dark.background, AuraColors.dark.textPrimary),
+  ]) {
+    test('AppBar ${brillo.name}: fondo, texto y sin elevacion', () {
+      final barra = auraTheme(brillo).appBarTheme;
+      expect(barra.backgroundColor, fondo);
+      expect(barra.foregroundColor, texto);
+      expect(barra.elevation, 0);
+      expect(barra.scrolledUnderElevation, 0);
+      expect(barra.surfaceTintColor, Colors.transparent);
+      expect(contrastRatio(texto, fondo), greaterThanOrEqualTo(4.5));
+    });
+  }
 }
