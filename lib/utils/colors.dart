@@ -15,9 +15,10 @@ class AppColors {
   static const Color background = Color(0xFFFBF6EF);
 
   static const Color textPrimary = Color(0xFF333333);
-  /// Texto secundario: 4,66:1 sobre [background] y 4,88:1 sobre blanco
-  /// (antes #777777, 4,28:1).
-  static const Color textSecondary = Color(0xFF717171);
+  /// Texto secundario (tema claro): ciruela grisáceo, 5,65:1 sobre la
+  /// parada superior del aurora y 5,79:1 sobre la media (antes 0xFF717171,
+  /// que daba 3,71:1 y 3,80:1 ahí). 6,92:1 sobre [background].
+  static const Color textSecondary = Color(0xFF5C525E);
 
   /// Acento fuerte: SOLO bordes, iconos y contornos (hoy, estimados,
   /// menos/mas, chip marcado, periodo registrado, rango, barras de
@@ -53,12 +54,10 @@ class AppColors {
   static const Color navIndicatorBorder = Color(0xFF9668CE);
 
   /// Degradado aurora del fondo de Inicio (solo tema claro), de arriba a
-  /// abajo en los stops 0 / 0,45 / 1. Las paradas inicialmente pedidas
-  /// (0xFFF6D9E3 y 0xFFE9DFF5) daban 3,71:1 y 3,80:1 con [textSecondary];
-  /// se aclararon dentro de su familia hasta >= 4,5:1. Contrastes en
-  /// test/utils/colors_test.dart.
-  static const Color auroraTop = Color(0xFFFCF4F7);
-  static const Color auroraMid = Color(0xFFF8F5FC);
+  /// abajo en los stops 0 / 0,45 / 1. Con el color de la maqueta; el
+  /// contraste lo sostiene [textSecondary]. Ver test/utils/colors_test.dart.
+  static const Color auroraTop = Color(0xFFF6D9E3);
+  static const Color auroraMid = Color(0xFFE9DFF5);
   static const Color auroraBottom = Color(0xFFFBF6EF);
 
   /// Grosor de los bordes finos (periodo registrado, rango elegido,

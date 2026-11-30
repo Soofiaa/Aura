@@ -136,6 +136,17 @@ Nunca regeneres pubspec.lock.
   nuevos − 2 de esquinas); no reconfirmado desde el log del CI.
   Sin verificar en emulador: el aspecto del degradado y de la rueda sin
   tarjeta no se vio.
+- Rediseño floral Fase 1, segundo ajuste (misma rama): el aurora vuelve
+  al color de la maqueta (auroraTop 0xFFF6D9E3, auroraMid 0xFFE9DFF5,
+  auroraBottom 0xFFFBF6EF; stops 0 / 0,45 / 1) y, para sostener el
+  contraste, AppColors.textSecondary del tema claro pasa de 0xFF717171 a
+  0xFF5C525E (el oscuro no cambia). textSecondary: 5,65:1 sobre auroraTop,
+  5,79:1 sobre auroraMid, 6,92:1 sobre auroraBottom; textPrimary 9,60:1 y
+  9,83:1 sobre las dos primeras. Ningún otro test fijaba el valor antiguo
+  (usan AppColors.textSecondary por referencia). doctor_report.dart tiene
+  su propio gris 0xFF717171 para el PDF y NO se tocó. Tests locales 1465
+  (1462 + 3: 7 del aurora y de textSecondary, antes 4); no reconfirmado
+  desde el log del CI.
 - Siguiente: ampliar la prueba cerrada.
 
 ## Límites por defecto

@@ -94,10 +94,20 @@ void main() {
       expect(AppColors.primarySoft, const Color(0xFFE3D7F2));
       expect(AppColors.background, const Color(0xFFFBF6EF));
     });
-    // Fondo aurora de Inicio: el peor caso es la parada superior (ahi vive
-    // el saludo). Se probo tambien el original 0xFFF6D9E3: daba 3,71:1.
+    // Fondo aurora de Inicio, con el color de la maqueta: el peor caso es la
+    // parada superior (ahi vive el saludo).
+    test('paradas del aurora: las de la maqueta', () {
+      expect(AppColors.auroraTop, const Color(0xFFF6D9E3));
+      expect(AppColors.auroraMid, const Color(0xFFE9DFF5));
+      expect(AppColors.auroraBottom, const Color(0xFFFBF6EF));
+    });
+    test('textSecondary del tema claro: ciruela grisaceo', () {
+      expect(AppColors.textSecondary, const Color(0xFF5C525E));
+    });
     minimo('textPrimary sobre la parada superior del aurora',
         AppColors.textPrimary, AppColors.auroraTop, 7);
+    minimo('textPrimary sobre la parada media del aurora',
+        AppColors.textPrimary, AppColors.auroraMid, 7);
     minimo('textSecondary sobre la parada superior del aurora',
         AppColors.textSecondary, AppColors.auroraTop, 4.5);
     minimo('textSecondary sobre la parada media del aurora',
