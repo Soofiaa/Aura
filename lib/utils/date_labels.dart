@@ -18,6 +18,11 @@ String shortDayMonthLabel(String dayKey) =>
     DateFormat(auraIsEnglish ? 'MMM d' : 'd MMM', auraLanguage)
         .format(DateTime.parse(dayKey));
 
+/// "martes, 1 de diciembre" / "Tuesday, December 1" (saludo de Inicio).
+String weekdayDayMonthLabel(String dayKey) =>
+    DateFormat(auraIsEnglish ? 'EEEE, MMMM d' : "EEEE, d 'de' MMMM", auraLanguage)
+        .format(DateTime.parse(dayKey));
+
 /// "4 de octubre de 2025", siempre con el ano (la fecha del formulario
 /// "Registrar dia"). TalkBack la lee bien, a diferencia de "4/10/2025".
 String fullDateLabel(String dayKey) =>

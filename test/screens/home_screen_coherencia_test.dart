@@ -9,6 +9,7 @@ import 'package:aura/data/notifications/notification_reconciler.dart';
 import 'package:aura/data/repositories/cycle_repository.dart';
 import 'package:aura/screens/home_screen.dart';
 import 'package:aura/utils/day_key.dart';
+import 'package:aura/widgets/cycle_day_wheel.dart';
 
 import '../support/fake_notification_scheduler.dart';
 
@@ -28,6 +29,12 @@ void main() {
     'Fase lútea',
   ];
   const tarjeta = '¿Sigue tu período hoy?';
+  const centro = {
+    'Fase menstrual': 'Menstruación',
+    'Fase folicular': 'Folicular',
+    'Fase ovulatoria': 'Ovulación',
+    'Fase lútea': 'Lútea',
+  };
 
   setUpAll(() async {
     await initializeDateFormatting();
@@ -77,12 +84,17 @@ void main() {
     await tester.pumpAndSettle();
   }
 
-  /// La unica fase que se ve en Inicio.
+  /// La unica fase que se ve en Inicio. Con la rueda (Rediseño, Fase 2) la
+  /// tarjeta grande no esta: la fase va en el centro de la rueda.
   void soloFase(String fase) {
     for (final f in fases) {
-      expect(find.text(f), f == fase ? findsOneWidget : findsNothing,
-          reason: f);
+      expect(find.text(f), findsNothing, reason: f);
     }
+    final rueda = find.byType(CycleDayWheel);
+    expect(rueda, findsOneWidget);
+    expect(centro[fase], isNotNull, reason: fase);
+    expect(rueda.evaluate().single.widget, isA<CycleDayWheel>()
+        .having((w) => w.phaseLabelText, 'fase', centro[fase]));
   }
 
   void sinFertilidad() {
@@ -91,9 +103,10 @@ void main() {
         findsNothing);
   }
 
+  /// Con rueda, la ventana fertil se ve en su leyenda (10/10 - 15/10 son
+  /// los dias 10 a 15 del ciclo que empezo el 01/10).
   void conFertilidad() {
-    expect(find.text('Ovulación estimada: 15 de octubre'), findsOneWidget);
-    expect(find.textContaining('10 de octubre - 15 de octubre'), findsOneWidget);
+    expect(find.text('Ovulación · días 10 a 15'), findsOneWidget);
   }
 
   group('periodo en curso', () {

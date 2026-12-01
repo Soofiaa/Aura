@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' show min;
 
 import 'package:flutter/material.dart';
 import '../data/backup/backup_file_gateway.dart' show BackupFileGateway;
@@ -270,6 +271,10 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               segments.where((s) => s.isCurrent).firstOrNull;
           final current = findCurrentPeriod(
               cycles: inputs?.cycles ?? const [], today: _today);
+          // Con rueda (Rediseño, Fase 2): saludo, rueda grande y franja de
+          // prediccion. Sin rueda (atraso, embarazo, sin datos) se conserva
+          // la tarjeta de prediccion de siempre.
+          final conRueda = !embarazada && segmentoActual != null;
           // #17: los botones de accion quedan fijos abajo, fuera del
           // scroll (mismo patron que "Guardar registro"): siempre a la
           // vista aunque la tarjeta "Sigue tu periodo hoy?" alargue Inicio.
@@ -281,23 +286,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const SizedBox(height: 10),
-                      Text(
-                        embarazada
-                            ? tr("Tu embarazo", "Your pregnancy")
-                            : tr("Tu ciclo actual", "Your current cycle"),
-                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
-                      ),
-                      const SizedBox(height: 20),
-                      if (enPausa)
-                        _buildPregnancyCard(inputs!.pregnancies.last)
-                      else
-                        _buildPredictionCard(prediction,
-                            mostrarFertilidad: inputs?.showFertileWindow ?? true,
-                            enCurso: _periodoEnCurso(prediction, current)),
-                      if (!embarazada && segmentoActual != null) ...[
-                        const SizedBox(height: 12),
+                      _buildSaludo(),
+                      const SizedBox(height: 16),
+                      if (conRueda) ...[
                         CycleDayWheel(
+                          size: min(
+                              300, MediaQuery.sizeOf(context).width - 48),
                           cells: buildCycleDayCells(
                             segments: segments,
                             prediction: prediction as ActivePrediction,
@@ -308,13 +302,29 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           currentDayLabel: tr(
                               'Día ${cycleDayOf(prediction)}',
                               'Day ${cycleDayOf(prediction)}'),
-                          phaseLabelText: phaseLabel(segmentoActual.type),
+                          // Hallazgo #1: con el periodo en curso se presenta
+                          // la fase menstrual, como hacia la tarjeta.
+                          phaseLabelText: phaseLabel(
+                              _periodoEnCurso(prediction, current)
+                                  ? CyclePhaseSegmentType.menstrual
+                                  : segmentoActual.type),
                         ),
-                        const SizedBox(height: 12),
-                        PhaseTipCard(
-                          type: segmentoActual.type,
-                          cycleDay: cycleDayOf(prediction),
+                        const SizedBox(height: 8),
+                        _buildPredictionStrip(prediction),
+                      ] else ...[
+                        Text(
+                          embarazada
+                              ? tr("Tu embarazo", "Your pregnancy")
+                              : tr("Tu ciclo actual", "Your current cycle"),
+                          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
                         ),
+                        const SizedBox(height: 20),
+                        if (enPausa)
+                          _buildPregnancyCard(inputs!.pregnancies.last)
+                        else
+                          _buildPredictionCard(prediction,
+                              mostrarFertilidad: inputs?.showFertileWindow ?? true,
+                              enCurso: _periodoEnCurso(prediction, current)),
                       ],
                       StreamBuilder<DailyLogRow?>(
                         stream: _todayStream,
@@ -335,6 +345,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                           ]);
                         },
                       ),
+                      if (conRueda) ...[
+                        const SizedBox(height: 12),
+                        PhaseTipCard(
+                          type: segmentoActual.type,
+                          cycleDay: cycleDayOf(prediction as ActivePrediction),
+                        ),
+                      ],
                       _buildBackupReminder(),
                       if (!embarazada) ...[
                         const SizedBox(height: 12),
@@ -348,46 +365,53 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 top: false,
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
+                  // Fila de dos pildoras del mismo ancho; si "Me llego hoy"
+                  // no aplica, "Registrar dia" ocupa la fila entera.
+                  child: IntrinsicHeight(
+                    child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       // Decision 1: "Me llego hoy" en Inicio solo cuando no hay
                       // un periodo abierto en curso. Nunca con un embarazo activo.
                       if (!embarazada && (current == null || current.isClosed)) ...[
-                        ElevatedButton.icon(
-                          onPressed: () => showPeriodStartSheet(context,
-                              repository: _repository, today: _today),
-                          icon: const Icon(Icons.water_drop_outlined),
-                          label: Text(tr('Me llegó hoy', 'My period started today')),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.accent,
-                            foregroundColor: AppColors.textPrimary,
-                            minimumSize: const Size(double.infinity, 50),
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12)),
+                        Expanded(
+                          child: ElevatedButton.icon(
+                            onPressed: () => showPeriodStartSheet(context,
+                                repository: _repository, today: _today),
+                            icon: const Icon(Icons.water_drop_outlined),
+                            label: Text(tr('Me llegó hoy', 'My period started today'),
+                                textAlign: TextAlign.center),
+                            style: ElevatedButton.styleFrom(
+                              backgroundColor: AppColors.accent,
+                              foregroundColor: AppColors.textPrimary,
+                              minimumSize: const Size(0, 50),
+                              shape: const StadiumBorder(),
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(width: 12),
                       ],
-
-                      ElevatedButton.icon(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(builder: (_) => const AddCycleScreen()),
-                          );
-                        },
-                        icon: const Icon(Icons.add),
-                        label: Text(tr("Registrar día", "Log day")),
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFFFAD4D8),
-                          foregroundColor: Colors.black,
-                          minimumSize: const Size(double.infinity, 50),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12)),
+                      Expanded(
+                        child: ElevatedButton.icon(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (_) => const AddCycleScreen()),
+                            );
+                          },
+                          icon: const Icon(Icons.add),
+                          label: Text(tr("Registrar día", "Log day"),
+                              textAlign: TextAlign.center),
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFFAD4D8),
+                            foregroundColor: Colors.black,
+                            minimumSize: const Size(0, 50),
+                            shape: const StadiumBorder(),
+                          ),
                         ),
                       ),
                     ],
+                    ),
                   ),
                 ),
               ),
@@ -487,6 +511,89 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     if (!mounted) return;
     showAppSnackBar(context, tr('Puedes volver a activarlo en Ajustes.',
         'You can turn it back on in Settings.'));
+  }
+
+  /// Saludo sobre el fondo (sin tarjeta): "Hola" en serif y la fecha de
+  /// hoy. La app no guarda nombre, asi que no lo lleva.
+  Widget _buildSaludo() {
+    return Column(
+      key: const Key('inicio-saludo'),
+      children: [
+        Semantics(
+          header: true,
+          child: Text(tr('Hola', 'Hello'),
+              style: floralSerifStyle(
+                  fontSize: 34, color: context.aura.textPrimary)),
+        ),
+        Text(
+          weekdayDayMonthLabel(_today),
+          style: TextStyle(fontSize: 14, color: context.aura.textSecondary),
+        ),
+      ],
+    );
+  }
+
+  /// Franja translucida bajo la rueda: rango del proximo periodo y cuanto
+  /// falta; debajo, estimado y confianza en una linea pequena. Mismos datos
+  /// que la tarjeta de prediccion. Solo con rueda (nunca con atraso).
+  Widget _buildPredictionStrip(ActivePrediction p) {
+    final valorPorDefecto = p.completeCyclesConsidered <
+        const PredictionConfig().minCompleteCyclesForMedium;
+    final faltan = DayKey.diffInDays(_today, p.nextPeriodEarliestDate);
+    final cuando = faltan <= 0
+        ? tr('Desde hoy', 'From today')
+        : faltan == 1
+            ? tr('Mañana', 'Tomorrow')
+            : tr('En $faltan días', 'In $faltan days');
+    final pequeno = TextStyle(fontSize: 13, color: context.aura.textSecondary);
+    return Column(
+      children: [
+        Container(
+          key: const Key('inicio-franja-prediccion'),
+          width: double.infinity,
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+          decoration: ShapeDecoration(
+            color: context.aura.card.withValues(alpha: 0.6),
+            shape: const StadiumBorder(),
+          ),
+          child: Column(
+            children: [
+              Text(
+                tr(
+                    "Próximo período: ${_formatDate(p.nextPeriodEarliestDate)} - "
+                    "${_formatDate(p.nextPeriodLatestDate)}",
+                    "Next period: ${_formatDate(p.nextPeriodEarliestDate)} - "
+                    "${_formatDate(p.nextPeriodLatestDate)}"),
+                style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+                textAlign: TextAlign.center,
+              ),
+              Text(cuando,
+                  style: TextStyle(fontSize: 14, color: context.aura.textPrimary),
+                  textAlign: TextAlign.center),
+            ],
+          ),
+        ),
+        const SizedBox(height: 6),
+        Wrap(
+          alignment: WrapAlignment.center,
+          spacing: 6,
+          children: [
+            Text(
+                tr(
+                    "Estimado: ${_formatDate(p.nextPeriodExpectedDate)}"
+                    "${valorPorDefecto ? ' (valor por defecto)' : ''}",
+                    "Estimated: ${_formatDate(p.nextPeriodExpectedDate)}"
+                    "${valorPorDefecto ? ' (default value)' : ''}"),
+                style: pequeno),
+            Text('·', style: pequeno),
+            Text(
+                tr("Confianza: ${p.confidence.label}",
+                    "Confidence: ${p.confidence.label}"),
+                style: pequeno),
+          ],
+        ),
+      ],
+    );
   }
 
   Widget _buildCardShell({required List<Widget> children}) {

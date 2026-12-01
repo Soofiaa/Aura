@@ -66,7 +66,8 @@ void main() {
     ));
     await tester.pumpAndSettle();
 
-    expect(find.text('Fase menstrual'), findsOneWidget);
+    // Fase 2 del rediseño: con rueda, la fase va en su centro.
+    expect(find.text('Menstruación'), findsOneWidget);
     expect(find.textContaining('Período atrasado'), findsNothing);
 
     // El reloj "avanza" mientras la app estaba en segundo plano: ya
@@ -77,6 +78,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Período atrasado por 3 días'), findsOneWidget);
+    expect(find.text('Menstruación'), findsNothing);
     expect(find.text('Fase menstrual'), findsNothing);
 
     // Cerrar la base ANTES de que termine el cuerpo del test (no con

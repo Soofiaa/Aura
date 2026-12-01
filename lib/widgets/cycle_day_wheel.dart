@@ -45,11 +45,15 @@ class CycleDayWheel extends StatelessWidget {
   final String currentDayLabel;
   final String phaseLabelText;
 
+  /// Diámetro de la rueda en dp.
+  final double size;
+
   const CycleDayWheel({
     super.key,
     required this.cells,
     required this.currentDayLabel,
     required this.phaseLabelText,
+    this.size = 240,
   });
 
   @override
@@ -65,17 +69,17 @@ class CycleDayWheel extends StatelessWidget {
         children: [
           ExcludeSemantics(
             child: SizedBox(
-              width: 240,
-              height: 240,
+              width: size,
+              height: size,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
                   CustomPaint(
-                    size: const Size(240, 240),
+                    size: Size(size, size),
                     painter: _WheelPainter(cells: cells, aura: aura, dark: dark),
                   ),
                   SizedBox(
-                    width: 130,
+                    width: size - 110,
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
                       child: Column(
