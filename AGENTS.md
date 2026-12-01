@@ -155,6 +155,17 @@ Nunca regeneres pubspec.lock.
   (1465 + 2 de AppBar en colors_test); no reconfirmado desde el log del
   CI. Flutter usado: 3.44.8 de OneDrive (C:\tools\flutter-3.44.9 no
   existe en este PC).
+- Rediseño floral Fase 2 (misma rama, feat/floral-inicio): composición de
+  Inicio y navegación flotante. Saludo en Cormorant Garamond sobre el
+  degradado aurora, rueda central como héroe (300 dp), predicción como franja
+  píldora con línea estimada/confianza debajo (salvo en estados sin rueda,
+  donde se conserva la tarjeta completa), fila de acciones lado a lado ("Me llegó
+  hoy" / "Registrar día") fijas sobre la píldora de navegación, tarjeta de
+  consejos y respaldo. Barra de navegación inferior convertida en barra
+  flotante de píldora (margen horizontal 16, inferior 12, radio 28, sombra
+  suave). Tests locales 1472 (1467 previos + 5 nuevos en
+  home_redesign_fase2_test.dart más ajustes en tests de coherencia y
+  predicción); sin verificar en emulador aún.
 - Siguiente: ampliar la prueba cerrada.
 
 ## Límites por defecto
