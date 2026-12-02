@@ -96,6 +96,15 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
+  # Cormorant Garamond (OFL, repo oficial de Google Fonts): solo Inicio
+  # (centro de la rueda y titulos de tarjetas). El repo solo publica la
+  # fuente variable; el peso (400/500/600) sale del eje wght
+  # (utils/floral_typography.dart).
+  fonts:
+    - family: Cormorant Garamond
+      fonts:
+        - asset: assets/fonts/CormorantGaramond-Variable.ttf
+
   # Lato (OFL, recortada a alfabeto latino) para el resumen en PDF.
   assets:
     - assets/fonts/Lato-Regular.ttf

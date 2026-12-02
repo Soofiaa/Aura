@@ -108,6 +108,64 @@ Nunca regeneres pubspec.lock.
   AAB: build\app\outputs\bundle\release\app-release.aab, 68191012 bytes,
   SHA-256 a09385af22ba7c62d8a3c8999ff2fdda622624dae94df5c83c936c71a5fb11dc
   (certutil). Subida a Play Console: manual, pendiente.
+- Rediseño floral Fase 1 (rama feat/floral-inicio, NO fusionada a main,
+  sin cambio de versión ni de pubspec.lock): Inicio con rueda de días.
+  lib/domain/cycle_day_cells.dart (una celda por día de ciclo, sobre los
+  segmentos existentes), lib/widgets/cycle_day_wheel.dart (reemplaza y
+  elimina cycle_phase_ring.dart y su test), tokens phase*Strong en
+  AuraColors y fondo crema 0xFFFBF6EF. (Las esquinas florales y el
+  FloralDivider de este primer commit se eliminaron en el ajuste de
+  abajo.) Cormorant
+  Garamond: el repo oficial de Google Fonts solo publica la fuente
+  variable (CormorantGaramond[wght].ttf), así que va un solo archivo
+  (CormorantGaramond-Variable.ttf) y el peso sale del eje wght, no los
+  tres estáticos pedidos. Flutter usado: 3.44.8 (el de OneDrive), no
+  3.44.9. Tests locales 1457 (1444 − 3 + 16); el conteo no se
+  reconfirmó desde el log del CI. Sin verificar en emulador ni en
+  teléfono: el aspecto visual de la rueda y las esquinas no se vio.
+- Rediseño floral Fase 1, ajuste (misma rama, tras ver la fase en
+  pantalla): fuera esquinas, FloralDivider y los dos assets webp (y su
+  declaración en pubspec). Inicio en tema claro lleva un degradado
+  aurora vertical en código (stops 0 / 0,45 / 1; clave inicio-aurora);
+  el oscuro queda plano. La rueda ya no va en AuraCard: huecos y centro
+  transparentes sobre el fondo. Las paradas pedidas (0xFFF6D9E3 y
+  0xFFE9DFF5) daban 3,71:1 y 3,80:1 con textSecondary, así que se
+  aclararon: auroraTop 0xFFFCF4F7 y auroraMid 0xFFF8F5FC (4,51 y 4,52:1);
+  auroraBottom 0xFFFBF6EF sin cambio (4,54:1). textPrimary sobre auroraTop
+  11,69:1. Tests locales 1462 (1457 + 4 de contraste + 1 de widget: 3
+  nuevos − 2 de esquinas); no reconfirmado desde el log del CI.
+  Sin verificar en emulador: el aspecto del degradado y de la rueda sin
+  tarjeta no se vio.
+- Rediseño floral Fase 1, segundo ajuste (misma rama): el aurora vuelve
+  al color de la maqueta (auroraTop 0xFFF6D9E3, auroraMid 0xFFE9DFF5,
+  auroraBottom 0xFFFBF6EF; stops 0 / 0,45 / 1) y, para sostener el
+  contraste, AppColors.textSecondary del tema claro pasa de 0xFF717171 a
+  0xFF5C525E (el oscuro no cambia). textSecondary: 5,65:1 sobre auroraTop,
+  5,79:1 sobre auroraMid, 6,92:1 sobre auroraBottom; textPrimary 9,60:1 y
+  9,83:1 sobre las dos primeras. Ningún otro test fijaba el valor antiguo
+  (usan AppColors.textSecondary por referencia). doctor_report.dart tiene
+  su propio gris 0xFF717171 para el PDF y NO se tocó. Tests locales 1465
+  (1462 + 3: 7 del aurora y de textSecondary, antes 4); no reconfirmado
+  desde el log del CI.
+- Rediseño floral Fase 1, AppBar suave (misma rama): en auraTheme
+  (lib/main.dart) el AppBar deja el primario lila; fondo auroraTop en
+  claro y background oscuro (0xFF191419) en oscuro, foregroundColor
+  textPrimary del tema, elevation y scrolledUnderElevation 0, sin tinte
+  ni sombra. Ningún test fijaba el color anterior. Tests locales 1467
+  (1465 + 2 de AppBar en colors_test); no reconfirmado desde el log del
+  CI. Flutter usado: 3.44.8 de OneDrive (C:\tools\flutter-3.44.9 no
+  existe en este PC).
+- Rediseño floral Fase 2 (misma rama, feat/floral-inicio): composición de
+  Inicio y navegación flotante. Saludo en Cormorant Garamond sobre el
+  degradado aurora, rueda central como héroe (300 dp), predicción como franja
+  píldora con línea estimada/confianza debajo (salvo en estados sin rueda,
+  donde se conserva la tarjeta completa), fila de acciones lado a lado ("Me llegó
+  hoy" / "Registrar día") fijas sobre la píldora de navegación, tarjeta de
+  consejos y respaldo. Barra de navegación inferior convertida en barra
+  flotante de píldora (margen horizontal 16, inferior 12, radio 28, sombra
+  suave). Tests locales 1472 (1467 previos + 5 nuevos en
+  home_redesign_fase2_test.dart más ajustes en tests de coherencia y
+  predicción); sin verificar en emulador aún.
 - Siguiente: ampliar la prueba cerrada.
 
 ## Límites por defecto
@@ -116,3 +174,18 @@ No cambies la versión, pubspec.lock, lib/ ni .github/workflows/ci.yml
 salvo que la fase lo pida explícitamente. No toques el modo embarazo
 ni la lógica de ciclos salvo que la fase lo pida. Si un test falla,
 repórtalo con nombre y archivo; no lo corrijas en silencio.
+
+## Emulador Android (Windows, rutas por %LOCALAPPDATA%: válidas en ambos PCs)
+- AVDs existentes: aura_android15 (Aura, Android 15) y petpal_audit (PetPal).
+  NO crear AVDs nuevos sin pedirlo: usa el del proyecto.
+- SDK: $env:LOCALAPPDATA\Android\Sdk (ANDROID_HOME ya está configurado en el sistema).
+  adb y emulator NO están garantizados en el PATH de la sesión: usa siempre rutas
+  completas desde $env:LOCALAPPDATA\Android\Sdk (platform-tools\adb.exe, emulator\emulator.exe).
+- Encender sin bloquear la sesión (PowerShell):
+  Start-Process "$env:LOCALAPPDATA\Android\Sdk\emulator\emulator.exe" -ArgumentList "-avd", "<AVD>", "-no-boot-anim"
+  Esperar: adb wait-for-device + adb shell getprop sys.boot_completed == 1 antes de operar.
+- Correr/probar la app: flutter run -d emulator-5554 | flutter test | adb install <apk>
+- Ver lo que ve el usuario: adb exec-out screencap -p > <archivo>.png
+- Apagar al terminar la tarea, salvo que se pida dejarlo encendido: adb emu kill
+- El emulador es entorno de prueba con datos de prueba. Está permitido reinstalar
+  y hasta wipear el AVD si hace falta; lo que NUNCA se toca es el teléfono real de Sofia.

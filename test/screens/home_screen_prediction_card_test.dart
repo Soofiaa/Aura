@@ -9,6 +9,7 @@ import 'package:aura/data/database/app_database.dart';
 import 'package:aura/data/repositories/cycle_repository.dart';
 import 'package:aura/screens/home_screen.dart';
 import 'package:aura/utils/day_key.dart';
+import 'package:aura/widgets/cycle_day_wheel.dart';
 
 /// Tarjeta de prediccion de Inicio. CP1 de HU-05 fijo los textos; el CP3
 /// cambia a proposito lo que se ve con confianza baja (sin ovulacion ni
@@ -28,6 +29,10 @@ void main() {
   const variabilidad =
       'Tus ciclos varían mucho, así que no mostramos tu ventana fértil.';
   const ventana = 'Días de mayor probabilidad de fertilidad';
+  const ventanaRueda = 'Ovulación · días 10 a 15';
+
+  String centroRueda(WidgetTester tester) =>
+      tester.widget<CycleDayWheel>(find.byType(CycleDayWheel)).phaseLabelText;
 
   setUpAll(() async {
     await initializeDateFormatting();
@@ -197,21 +202,23 @@ void main() {
   });
 
   group('confianza media y alta', () {
-    testHome('d) media: ovulacion, ventana y el aviso justo despues de la '
-        'ventana, sin advertencias de confianza baja', (tester) async {
+    // Con confianza media o alta se ve la rueda (Rediseño, Fase 2): sin
+  // tarjeta grande; la ventana va en la leyenda de la rueda (ovulacion
+  // 09/04 = dia 15; ventana 04/04 - 09/04 = dias 10 a 15) y estimado y
+  // confianza en la linea bajo la franja.
+  testHome('d) media: franja, ventana en la leyenda, sin advertencias de '
+        'confianza baja', (tester) async {
       await seedPeriods(tresCiclos);
-      // Fuera del periodo (26-30/03): durante el periodo en curso Inicio
-      // no muestra la ovulacion ni la ventana (ver home_screen_coherencia_test).
       await pumpHome(tester, '2026-04-02');
 
       expect(find.text('Confianza: Media'), findsOneWidget);
-      expect(find.textContaining('Ovulación estimada:'), findsOneWidget);
+      expect(find.text(ventanaRueda), findsOneWidget);
       expect(find.textContaining('Estimado: '), findsOneWidget);
       expect(find.textContaining('(valor por defecto)'), findsNothing);
       expect(find.text(masCiclos), findsNothing);
       expect(find.text(variabilidad), findsNothing);
       expect(find.byType(Opacity), findsNothing);
-      avisoJustoDespuesDeLaVentana(tester);
+      expect(find.text(avisoPie), findsOneWidget);
     });
 
     testHome('d) media en dia ovulatorio: la fase ovulatoria si se ve',
@@ -219,17 +226,14 @@ void main() {
       // Ultimo inicio 26/03; ovulacion el dia 15 = 09/04.
       await seedPeriods(tresCiclos);
       await pumpHome(tester, '2026-04-09');
-      expect(find.text('Fase ovulatoria'), findsOneWidget);
+      expect(centroRueda(tester), 'Ovulación');
     });
 
     testHome('e) alta (4 ciclos de 28): lo mismo', (tester) async {
       await seedPeriods(['2025-12-04', ...tresCiclos]);
-      // Fuera del periodo (26-30/03): durante el periodo en curso Inicio
-      // no muestra la ovulacion ni la ventana (ver home_screen_coherencia_test).
       await pumpHome(tester, '2026-04-02');
       expect(find.text('Confianza: Alta'), findsOneWidget);
-      expect(find.textContaining('Ovulación estimada:'), findsOneWidget);
-      avisoJustoDespuesDeLaVentana(tester);
+      expect(find.text(ventanaRueda), findsOneWidget);
     });
   });
 
@@ -403,31 +407,29 @@ void main() {
       // no muestra la ovulacion ni la ventana (ver home_screen_coherencia_test).
       await pumpHome(tester, '2026-04-02');
       expect(find.text('Confianza: Media'), findsOneWidget);
-      expect(find.textContaining('Ovulación estimada:'), findsOneWidget);
-      avisoJustoDespuesDeLaVentana(tester);
+      expect(find.text(ventanaRueda), findsOneWidget);
 
       await repo.deleteAllData();
       await seedPeriods(cuatroCiclos);
       await tester.pumpAndSettle();
       expect(find.text('Confianza: Alta'), findsOneWidget);
-      expect(find.text('Ovulación estimada: 9 de abril'), findsOneWidget);
-      avisoJustoDespuesDeLaVentana(tester);
+      expect(find.text(ventanaRueda), findsOneWidget);
     });
 
     testHome('se actualiza sola al cambiar el interruptor', (tester) async {
       await seedPeriods(cuatroCiclos);
-      // Fuera del periodo (26-30/03): durante el periodo en curso Inicio
-      // no muestra la ovulacion ni la ventana (ver home_screen_coherencia_test).
       await pumpHome(tester, '2026-04-02');
-      expect(find.text('Ovulación estimada: 9 de abril'), findsOneWidget);
+      expect(find.text(ventanaRueda), findsOneWidget);
 
+      // Apagado: sin ventana no hay rueda y vuelve la tarjeta, sin ovulacion.
       await repo.setShowFertileWindow(false);
       await tester.pumpAndSettle();
+      expect(find.byType(CycleDayWheel), findsNothing);
       sinOvulacionNiVentana();
 
       await repo.setShowFertileWindow(true);
       await tester.pumpAndSettle();
-      expect(find.text('Ovulación estimada: 9 de abril'), findsOneWidget);
+      expect(find.text(ventanaRueda), findsOneWidget);
     });
 
     testHome('apagado: periodo atrasado y datos viejos no cambian',

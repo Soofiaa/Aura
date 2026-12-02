@@ -92,8 +92,40 @@ void main() {
     test('primary y background de la fase 3', () {
       expect(AppColors.primary, const Color(0xFF7C4DBE));
       expect(AppColors.primarySoft, const Color(0xFFE3D7F2));
-      expect(AppColors.background, const Color(0xFFFBF7FA));
+      expect(AppColors.background, const Color(0xFFFBF6EF));
     });
+    // Fondo aurora de Inicio, con el color de la maqueta: el peor caso es la
+    // parada superior (ahi vive el saludo).
+    test('paradas del aurora: las de la maqueta', () {
+      expect(AppColors.auroraTop, const Color(0xFFF6D9E3));
+      expect(AppColors.auroraMid, const Color(0xFFE9DFF5));
+      expect(AppColors.auroraBottom, const Color(0xFFFBF6EF));
+    });
+    test('textSecondary del tema claro: ciruela grisaceo', () {
+      expect(AppColors.textSecondary, const Color(0xFF5C525E));
+    });
+    minimo('textPrimary sobre la parada superior del aurora',
+        AppColors.textPrimary, AppColors.auroraTop, 7);
+    minimo('textPrimary sobre la parada media del aurora',
+        AppColors.textPrimary, AppColors.auroraMid, 7);
+    minimo('textSecondary sobre la parada superior del aurora',
+        AppColors.textSecondary, AppColors.auroraTop, 4.5);
+    minimo('textSecondary sobre la parada media del aurora',
+        AppColors.textSecondary, AppColors.auroraMid, 4.5);
+    minimo('textSecondary sobre la parada inferior del aurora',
+        AppColors.textSecondary, AppColors.auroraBottom, 4.5);
+    // Rediseno floral: blanco sobre cada color fuerte de fase (hoy en la
+    // rueda), >= 3:1 en claro.
+    final fuertes = {
+      'menstrual': AuraColors.light.phaseMenstrualStrong,
+      'folicular': AuraColors.light.phaseFolicularStrong,
+      'ovulatoria': AuraColors.light.phaseOvulatoriaStrong,
+      'lutea': AuraColors.light.phaseLuteaStrong,
+      'anticonceptivo': AuraColors.light.phaseAnticonceptivoStrong,
+    };
+    for (final e in fuertes.entries) {
+      minimo('blanco sobre phase ${e.key} fuerte', blanco, e.value, 3);
+    }
     test('los rellenos y botones pastel no cambiaron', () {
       expect(AppColors.secondary, const Color(0xFFFAD4D8));
       expect(AppColors.accent, const Color(0xFFEE8CA7));
@@ -141,4 +173,20 @@ void main() {
     minimo('borde de la pildora sobre el card oscuro',
         AppColors.navIndicatorBorder, o.card, 3);
   });
+
+  // Rediseño floral: AppBar sin color solido, sin sombra ni tinte.
+  for (final (brillo, fondo, texto) in [
+    (Brightness.light, AppColors.auroraTop, AppColors.textPrimary),
+    (Brightness.dark, AuraColors.dark.background, AuraColors.dark.textPrimary),
+  ]) {
+    test('AppBar ${brillo.name}: fondo, texto y sin elevacion', () {
+      final barra = auraTheme(brillo).appBarTheme;
+      expect(barra.backgroundColor, fondo);
+      expect(barra.foregroundColor, texto);
+      expect(barra.elevation, 0);
+      expect(barra.scrolledUnderElevation, 0);
+      expect(barra.surfaceTintColor, Colors.transparent);
+      expect(contrastRatio(texto, fondo), greaterThanOrEqualTo(4.5));
+    });
+  }
 }

@@ -95,8 +95,9 @@ Future<void> main() async {
 }
 
 /// Tema de la app (publico para que los tests usen los mismos colores).
-/// En el oscuro, la barra superior va del color de las tarjetas en vez del
-/// celeste pastel.
+/// La barra superior no lleva color solido: en el claro va del auroraTop
+/// (se funde con el degradado de Inicio), en el oscuro del fondo; sin
+/// sombra ni tinte al hacer scroll.
 ThemeData auraTheme([Brightness brightness = Brightness.light]) {
   final colores =
       brightness == Brightness.dark ? AuraColors.dark : AuraColors.light;
@@ -106,8 +107,13 @@ ThemeData auraTheme([Brightness brightness = Brightness.light]) {
     scaffoldBackgroundColor: colores.background,
     appBarTheme: AppBarTheme(
       backgroundColor: brightness == Brightness.dark
-          ? colores.card
-          : AppColors.primary,
+          ? colores.background
+          : AppColors.auroraTop,
+      foregroundColor: colores.textPrimary,
+      elevation: 0,
+      scrolledUnderElevation: 0,
+      surfaceTintColor: Colors.transparent,
+      shadowColor: Colors.transparent,
     ),
     extensions: [colores],
     useMaterial3: true,

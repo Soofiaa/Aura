@@ -49,7 +49,41 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         bottom: false,
         child: IndexedStack(index: _currentIndex, children: _screens),
       ),
-      bottomNavigationBar: NavigationBar(
+      // Pildora flotante (Rediseño, Fase 2): despegada de los bordes, con
+      // el fondo de superficie del tema y sombra suave. Va como
+      // bottomNavigationBar (no extendBody), asi el cuerpo de cada
+      // pantalla termina sobre ella y nada queda tapado.
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          key: const Key('nav-flotante'),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: Theme.of(context).colorScheme.surfaceContainer,
+              borderRadius: BorderRadius.circular(28),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.08),
+                  blurRadius: 16,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(28),
+              child: _barra(),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _barra() {
+    return NavigationBar(
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
         selectedIndex: _currentIndex,
         // Pildora de la pestaña seleccionada: mismo relleno del tema y un
         // borde de 3,32:1 sobre la barra (antes 1,12:1 sin borde).
@@ -82,7 +116,6 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
             label: tr('Ajustes', 'Settings'),
           ),
         ],
-      ),
     );
   }
 }

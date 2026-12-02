@@ -11,6 +11,7 @@
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 import 'package:aura/data/database/app_database.dart';
 import 'package:aura/data/repositories/cycle_repository.dart';
@@ -18,6 +19,10 @@ import 'package:aura/main.dart';
 import 'package:aura/screens/home_screen.dart';
 
 void main() {
+  // El saludo de Inicio formatea la fecha de hoy (main.dart lo inicializa
+  // en la app real).
+  setUpAll(() async => initializeDateFormatting());
+
   testWidgets('HomeScreen arranca y muestra la app bar sin datos registrados',
       (WidgetTester tester) async {
     final db = AppDatabase.forTesting(NativeDatabase.memory(setup: enableForeignKeys));

@@ -201,8 +201,9 @@ void main() {
               '(5 días)'),
           findsOneWidget);
       expect(find.textContaining('duración estimada: 5'), findsNothing);
-      // Y la fase que se muestra es la menstrual (periodo en curso).
-      expect(find.text('Fase menstrual'), findsOneWidget);
+      // Y la fase que se muestra es la menstrual (periodo en curso), en el
+      // centro de la rueda (Fase 2 del rediseño).
+      expect(find.text('Menstruación'), findsOneWidget);
     });
 
     testHome('oculta fuera de la fase menstrual si el ultimo dia marcado '
